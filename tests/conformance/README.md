@@ -15,7 +15,7 @@ A document is conformant when it passes all of:
 Run it:
 
 ```bash
-python tests/conformance/validate.py --suite      # examples/ + valid/ must pass; invalid/ must fail
+python tests/conformance/validate.py --suite      # examples/ + demo/ + valid/ must pass; invalid/ must fail
 python tests/conformance/validate.py FILE.json    # validate any document
 ```
 
@@ -26,6 +26,7 @@ python tests/conformance/validate.py FILE.json    # validate any document
 | fixture | expectation | rule exercised |
 |---|---|---|
 | `../../examples/*.json` | pass | canonical examples are normative |
+| `../../demo/*.openrea.json` | pass | the openREA in Practice scenario — a regression guard that keeps the demo conformant as the spec evolves; not a canonical example |
 | `valid/minimal.json` | pass | smallest useful document |
 | `valid/duality-exchange.json` | pass | SPEC §4.9 duality — two event legs of one exchange (McCarthy 1982, Fig. 6) |
 | `valid/reciprocal-commitments.json` | pass | SPEC §4.9 reciprocal — two commitment legs of one contract (Geerts & McCarthy 2002) |

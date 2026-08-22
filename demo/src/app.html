@@ -1,0 +1,545 @@
+<!-- SPDX-License-Identifier: Apache-2.0 · openREA in Practice — demo page template (non-normative). Build: python3 demo/src/build_demo.py -->
+<title>openREA in Practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&display=swap">
+<style>
+:root{
+  --bg:#F7F7F4; --surface:#FFFFFF; --surface2:#F1F2EF; --ink:#1B2430; --muted:#5D6B78; --line:#D8DEE5; --line2:#E9EDF1;
+  --accent:#0F6E8C; --accent-ink:#FFFFFF; --accentbg:#E3F0F4;
+  --ok:#1E7B4F; --okbg:#E4F3EA; --warn:#A9690A; --warnbg:#FBF0DA; --bad:#B42318; --badbg:#FBE3E0; --grey:#6B7480; --greybg:#ECEFF2;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --serif:'IBM Plex Serif',Georgia,'Times New Roman',serif;
+  --shadow:0 8px 28px rgba(20,30,40,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1418; --surface:#161C22; --surface2:#1C232B; --ink:#E6EAEE; --muted:#9AA4AE; --line:#2A343E; --line2:#222B34;
+    --accent:#5DB9D3; --accent-ink:#0B1014; --accentbg:#12303A;
+    --ok:#63C792; --okbg:#16301F; --warn:#E3AA4F; --warnbg:#332710; --bad:#F08A7E; --badbg:#3A1A16; --grey:#9AA4AE; --greybg:#222A32;
+    --shadow:0 8px 28px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1418; --surface:#161C22; --surface2:#1C232B; --ink:#E6EAEE; --muted:#9AA4AE; --line:#2A343E; --line2:#222B34;
+  --accent:#5DB9D3; --accent-ink:#0B1014; --accentbg:#12303A;
+  --ok:#63C792; --okbg:#16301F; --warn:#E3AA4F; --warnbg:#332710; --bad:#F08A7E; --badbg:#3A1A16; --grey:#9AA4AE; --greybg:#222A32;
+  --shadow:0 8px 28px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+code,.mono{font-family:var(--mono);font-size:12.5px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:18px 20px 14px;flex-wrap:wrap}
+.brand h1{font-family:var(--serif);font-weight:600;font-size:26px;margin:0;letter-spacing:-.01em}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:13px;max-width:62ch}
+.selectors{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+label.fld{display:flex;flex-direction:column;gap:4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+select,input[type=date],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+select{min-width:200px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.b-ok{background:var(--okbg);color:var(--ok)} .b-warn{background:var(--warnbg);color:var(--warn)} .b-bad{background:var(--badbg);color:var(--bad)} .b-grey{background:var(--greybg);color:var(--grey)} .b-accent{background:var(--accentbg);color:var(--accent)}
+.b-outline{border-color:var(--line);color:var(--muted);background:transparent}
+.clock{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.clock .wrap{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:10px 20px}
+.clock .sys{display:flex;flex-direction:column;gap:4px}
+.clock .sys .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clock .sys label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.clock input[type=range]{flex:1;min-width:220px;accent-color:var(--accent)}
+.clock .readout{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.clock .asof{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.clock .asof .row{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{padding:2px 8px;font-size:12px}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.tabs{background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+main .wrap{padding:18px 20px 60px}
+h2{font-family:var(--serif);font-weight:600;font-size:20px;margin:6px 0 10px;text-wrap:balance}
+h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:20px 0 8px;font-weight:600}
+p.lede{color:var(--muted);max-width:78ch;margin:0 0 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.stat .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stat .v{font-family:var(--mono);font-size:20px;margin-top:4px}
+.stat .s{font-size:12px;color:var(--muted);margin-top:2px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface2);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.future td{opacity:.45}
+a.id{font-family:var(--mono);font-size:12.5px;text-decoration:none;border-bottom:1px dotted var(--accent)}
+a.id:hover{border-bottom-style:solid}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:13px}
+.kv .k{color:var(--muted)}
+.feed{display:flex;flex-direction:column;gap:10px}
+.moment{display:grid;grid-template-columns:150px 1fr;gap:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px 14px;cursor:pointer}
+.moment:hover{border-color:var(--accent)}
+.moment.current{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.moment.future{opacity:.55}
+.moment .when{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.moment .when b{display:block;color:var(--ink);font-size:13px}
+.moment ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.moment li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start}
+.tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding:2px 6px;border-radius:4px;white-space:nowrap;text-align:center}
+.t-ev{background:var(--greybg);color:var(--grey)} .t-ag{background:var(--accentbg);color:var(--accent)} .t-ok{background:var(--okbg);color:var(--ok)} .t-warn{background:var(--warnbg);color:var(--warn)} .t-book{background:var(--surface2);color:var(--ink);border:1px solid var(--line)} .t-bad{background:var(--badbg);color:var(--bad)}
+.moment .state{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);font-family:var(--mono)}
+.chain{display:flex;flex-direction:column;gap:0}
+.chain .step{display:grid;grid-template-columns:160px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.chain .step:last-child{border-bottom:0}
+.chain .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.chain .arrow{color:var(--muted);font-size:12px;padding:0 0 0 2px}
+.lines{font-family:var(--mono);font-size:12.5px;display:grid;grid-template-columns:1fr auto auto;gap:2px 16px}
+.lines .acct{white-space:nowrap}
+.frame{display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
+.frame button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--muted)}
+.frame button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(560px,100vw);background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);z-index:50;transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+@media (prefers-reduced-motion: reduce){.drawer{transition:none}}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.drawer .dh h4{margin:0;font-family:var(--mono);font-size:13px}
+.drawer .db{overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+pre{background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;font-family:var(--mono);font-size:12px;line-height:1.45;margin:0}
+.checklist li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)}
+.checklist{list-style:none;padding:0;margin:0}
+.ok-mark{color:var(--ok);font-weight:700} .bad-mark{color:var(--bad);font-weight:700}
+textarea{width:100%;min-height:160px;font-family:var(--mono);font-size:12px}
+.notes h3{margin-top:18px}
+.notes p,.notes li{max-width:78ch}
+.note-box{background:var(--accentbg);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;max-width:80ch}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .2s;z-index:60}
+.toast.show{opacity:1}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.explain{font-size:13px;color:var(--muted)}
+.hl{background:var(--warnbg);padding:0 3px;border-radius:3px}
+@media (max-width:720px){.moment{grid-template-columns:1fr}.chain .step{grid-template-columns:1fr}.clock .wrap{grid-template-columns:1fr}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <h1>openREA in Practice</h1>
+    <p>A working demo of the v0.1 draft: economic facts with evidence go in; assertions make them canonical; obligations, bitemporal history, GAAP and management books, and the “why is this number here?” traversal all come out — derived, never stored.</p>
+  </div>
+  <div class="selectors">
+    <label class="fld">Document <select id="docSel"></select></label>
+    <label class="fld">Reporting entity <select id="entitySel"></select></label>
+    <div id="confBadge"></div>
+  </div>
+</div></header>
+
+<div class="clock"><div class="wrap">
+  <div class="sys">
+    <div class="row"><label>System time T — what did we believe as of…</label><span class="readout" id="tReadout"></span></div>
+    <div class="row">
+      <button class="btn small" id="tPrev" title="Previous moment">◀</button>
+      <input type="range" id="tRange" min="0" max="0" step="1" value="0" aria-label="System time">
+      <button class="btn small" id="tNext" title="Next moment">▶</button>
+      <button class="btn small" id="tNow">Now</button>
+      <button class="btn small primary" id="tPlay">▶ Play</button>
+    </div>
+  </div>
+  <div class="asof">
+    <label class="fld">As-of date (effective time)</label>
+    <div class="row"><input type="date" id="dInput"><button class="btn small" id="dPeriodEnd">Period end</button><button class="btn small" id="dLatest">Latest</button></div>
+  </div>
+</div></div>
+
+<nav class="tabs" role="tablist"><div class="wrap" id="tabBar"></div></nav>
+<main><div class="wrap" id="main"></div></main>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dh"><h4 id="drawerTitle"></h4><button class="btn small" id="drawerClose">Close</button></div>
+  <div class="db" id="drawerBody"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<!--DOCS-->
+<script>
+/* =====================================================================
+   openREA demo — engine (pure functions over an openREA document)
+   Interpretations this demo makes are listed in the Notes tab.
+   ===================================================================== */
+(function(){
+'use strict';
+const DOCS = JSON.parse(document.getElementById('openrea-docs').textContent);
+
+// ---------- small utils ----------
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ms = t => Date.parse(t);
+const isoDate = t => String(t).slice(0,10);
+const fmtT = t => new Date(t).toISOString().replace('T',' ').replace(/\.\d{3}Z$/,'Z');
+function dp(s){ const m=/\.(\d+)$/.exec(String(s)); return m?Math.min(m[1].length,8):0; }
+function fmtAmt(s, unit){ if(s==null||s==='') return ''; const n=Number(s); const d=dp(s); const str=n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); return unit?`${str} ${unit}`:str; }
+function addAmt(a,b){ const d=Math.max(dp(a),dp(b)); return (Number(a||0)+Number(b||0)).toFixed(d); }
+function subAmt(a,b){ const d=Math.max(dp(a),dp(b)); return (Number(a||0)-Number(b||0)).toFixed(d); }
+function cmpAmt(a,b){ return Math.sign(Number(a)-Number(b)); }
+function uniq(xs){ return [...new Set(xs)]; }
+function byKey(xs,k){ const m={}; for(const x of xs){(m[x[k]]=m[x[k]]||[]).push(x);} return m; }
+function sortBy(xs,f){ return xs.slice().sort((a,b)=>{const x=f(a),y=f(b); return x<y?-1:x>y?1:0;}); }
+
+// ---------- SHA-256 (Web Crypto with pure-JS fallback) ----------
+async function sha256(text){
+  if (globalThis.crypto && crypto.subtle){ const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+  return sha256js(text);
+}
+function sha256js(ascii){ // compact reference implementation (UTF-8)
+  const bytes=new TextEncoder().encode(ascii); const K=[];const H=[];
+  for(let i=2,n=0;n<64;i++){let p=true;for(let f=2;f*f<=i;f++){if(i%f===0){p=false;break;}} if(p){if(n<8)H[n]=(Math.pow(i,.5)*2**32)|0; K[n]=(Math.pow(i,1/3)*2**32)|0; n++;}}
+  const l=bytes.length; const words=[]; const bitLen=l*8; const padded=new Uint8Array(((l+9+63)>>6)<<6); padded.set(bytes); padded[l]=0x80; const dv=new DataView(padded.buffer); dv.setUint32(padded.length-4,bitLen>>>0); dv.setUint32(padded.length-8,Math.floor(bitLen/2**32));
+  for(let i=0;i<padded.length;i+=4) words.push(dv.getUint32(i));
+  const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let j=0;j<words.length;j+=16){ const w=words.slice(j,j+16); for(let i=16;i<64;i++){const w15=w[i-15],w2=w[i-2]; const s0=rotr(w15,7)^rotr(w15,18)^(w15>>>3); const s1=rotr(w2,17)^rotr(w2,19)^(w2>>>10); w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+    let [a,b,c,d,e,f,g,h]=H; for(let i=0;i<64;i++){const S1=rotr(e,6)^rotr(e,11)^rotr(e,25); const ch=(e&f)^(~e&g); const t1=(h+S1+ch+K[i]+w[i])|0; const S0=rotr(a,2)^rotr(a,13)^rotr(a,22); const maj=(a&b)^(a&c)^(b&c); const t2=(S0+maj)|0; h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0; }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+
+// ---------- model ----------
+const TYPES=['agent','resource','agreement','evidence','commitment','event','assertion','policy','relationship'];
+function buildModel(doc){
+  const records=doc.records||[]; const byId={}; const byType={}; for(const t of TYPES) byType[t]=[];
+  for(const r of records){ byId[r.id]=r; (byType[r.record_type]=byType[r.record_type]||[]).push(r); }
+  const supersededBy={}, assertionsOn={}, evidenceDescribing={}, referencedBy={};
+  const addRef=(from,field,to)=>{ if(typeof to!=='string') return; (referencedBy[to]=referencedBy[to]||[]).push({record:from.id,field}); };
+  for(const a of byType.assertion){ const sid=typeof a.subject==='string'?a.subject:a.subject?.record; (assertionsOn[sid]=assertionsOn[sid]||[]).push(a); if(a.supersedes) (supersededBy[a.supersedes]=supersededBy[a.supersedes]||[]).push(a); }
+  for(const e of byType.evidence) for(const d of (e.describes||[])) (evidenceDescribing[d]=evidenceDescribing[d]||[]).push(e);
+  for(const r of records){ walkRefs(r, (field,val)=>{ if(byId[val] && val!==r.id) addRef(r,field,val); }); }
+  const times=new Set(); for(const r of records){ times.add(ms(r.recorded_at)); for(const ap of (r.approvals||[])) if(ms(ap.at)>=ms(r.recorded_at)) times.add(ms(ap.at)); }
+  const moments=[...times].filter(x=>!isNaN(x)).sort((a,b)=>a-b);
+  let maxDate='0000-00-00'; for(const r of records){ for(const k of ['occurred_at','effective_at','recorded_at','received_at','asserted_at']) if(r[k]&&isoDate(r[k])>maxDate) maxDate=isoDate(r[k]); if(typeof r.due==='string'&&isoDate(r.due)>maxDate) maxDate=isoDate(r.due); if(r.due&&r.due.end&&r.due.end>maxDate) maxDate=isoDate(r.due.end); if(r.record_type==='event'&&r.effective_period&&r.effective_period.end&&isoDate(r.effective_period.end)>maxDate) maxDate=isoDate(r.effective_period.end); }
+  return {doc,records,byId,byType,supersededBy,assertionsOn,evidenceDescribing,referencedBy,moments,maxDate};
+}
+function walkRefs(r, cb){ // yields (fieldPath, stringValue) for string leaves that look like ids
+  const REFK=new Set(['operated_by','parties','commitments','evidence','describes','obligor','obligee','agreement','resource','subject','record','asserted_by','supersedes','agent','from_agent','to_agent','settles','fulfills','from','to']);
+  (function walk(v,path){ if(Array.isArray(v)){ v.forEach(x=>walk(x,path)); } else if(v&&typeof v==='object'){ for(const [k,x] of Object.entries(v)){ if(k==='metadata'||k==='claim'||k==='applies_when') continue; walk(x,path?path+'.'+k:k);} } else if(typeof v==='string'){ const last=path.split('.').pop(); if(REFK.has(last)) cb(path,v); } })(r,'');
+}
+
+// ---------- belief at T ----------
+function visibleAt(r,T){ return ms(r.recorded_at)<=T; }
+function assertionStatusAt(M,a,T,depth){
+  depth=depth||0; if(!visibleAt(a,T)) return null;
+  if(depth<20){ for(const s of (M.supersededBy[a.id]||[])){ if(visibleAt(s,T) && assertionStatusAt(M,s,T,depth+1)==='accepted') return 'superseded'; } }
+  const apps=(a.approvals||[]).filter(x=>ms(x.at)<=T).sort((x,y)=>ms(x.at)-ms(y.at));
+  if(apps.length){ return apps[apps.length-1].action==='accepted'?'accepted':'rejected'; }
+  if(!(a.approvals||[]).length && (a.status==='accepted'||a.status==='rejected')) return a.status; // self-evident at recording
+  return 'proposed';
+}
+function wholeRecordAssertions(M,id,T){ return (M.assertionsOn[id]||[]).filter(a=>typeof a.subject==='string'&&visibleAt(a,T)); }
+function latestAcceptedWhole(M,id,T){ const xs=wholeRecordAssertions(M,id,T).filter(a=>assertionStatusAt(M,a,T)==='accepted'); return sortBy(xs,a=>a.asserted_at).pop()||null; }
+function standingAt(M,rec,T){ // canonical standing for assertion-governed records
+  if(!['event','commitment','agreement'].includes(rec.record_type)) return 'declared';
+  const a=latestAcceptedWhole(M,rec.id,T); if(!a) return 'proposed';
+  const c=a.claim||{}; if(c.exists===false||c.occurred===false||c.cancelled===true) return 'withdrawn';
+  return 'canonical';
+}
+function attrAt(M,id,name,T){ const xs=(M.assertionsOn[id]||[]).filter(a=>a.subject&&typeof a.subject==='object'&&a.subject.attribute===name&&visibleAt(a,T)&&assertionStatusAt(M,a,T)==='accepted'); const a=sortBy(xs,x=>x.asserted_at).pop(); if(!a) return null; const c=a.claim||{}; const v=(name in c)?c[name]:Object.values(c)[0]; return {value:v,assertion:a}; }
+function effectiveTerms(M,c,T){
+  let amount=c.terms?.quantity?.amount, unit=c.terms?.quantity?.unit, source='stored terms';
+  const wr=latestAcceptedWhole(M,c.id,T);
+  if(wr&&wr.claim){ const cl=wr.claim; if(cl['terms.quantity']&&cl['terms.quantity'].amount){ amount=cl['terms.quantity'].amount; unit=cl['terms.quantity'].unit||unit; source=wr.id; } else if(typeof cl.amount==='string'){ const m=/^(-?[0-9]+(?:\.[0-9]+)?)\s*([A-Za-z]{2,10})?$/.exec(cl.amount.trim()); if(m){ amount=m[1]; if(m[2]) unit=m[2]; source=wr.id; } } }
+  const at=attrAt(M,c.id,'terms.quantity.amount',T); if(at&&at.value){ amount=String(at.value); source=at.assertion.id; }
+  return {amount,unit,source,stored:c.terms?.quantity?.amount};
+}
+function settlingEvents(M,c,T,D){ return M.byType.event.filter(e=>visibleAt(e,T)&&((e.settles||[]).includes(c.id)||(e.fulfills||[]).includes(c.id))&&isoDate(e.occurred_at)<=D&&standingAt(M,e,T)==='canonical'); }
+function dueDate(c){ return typeof c.due==='string'?isoDate(c.due):(c.due?.end||c.due?.start||''); }
+function isFulfillment(c){ return /performance|delivery|service/.test(c.commitment_type||''); }
+function deriveCommitment(M,c,T,D){
+  const standing=standingAt(M,c,T); const terms=effectiveTerms(M,c,T); const evs=settlingEvents(M,c,T,D);
+  let settled='0', unmeasured=[], measurements=[], parts=[];
+  for(const e of evs){ let got=null; for(const f of (e.flows||[])){ if(f.quantity&&f.quantity.unit===terms.unit){ got=addAmt(got||'0',f.quantity.amount); } }
+    if(got==null&&terms.unit){ const key='settlement_value_'+String(terms.unit).toLowerCase(); const m=attrAt(M,e.id,key,T); if(m&&m.value!=null){ got=String(m.value); measurements.push(m.assertion.id);} }
+    if(got==null&&!(e.flows||[]).length){ got=terms.amount; } // subject-only fulfilling event: full fulfillment
+    if(got==null) unmeasured.push(e.id); else { settled=addAmt(settled,got); parts.push({event:e.id,amount:got}); } }
+  let status;
+  if(standing==='withdrawn') status='cancelled';
+  else if(!evs.length) status='open';
+  else if(terms.amount&&cmpAmt(settled,terms.amount)>=0) status=isFulfillment(c)?'fulfilled':'settled';
+  else if(cmpAmt(settled,'0')>0) status='partially settled';
+  else status='settlement recorded (unmeasured)';
+  const due=dueDate(c); const overdue=(status==='open'||status==='partially settled')&&due&&due<D;
+  const remaining=terms.amount?subAmt(terms.amount,settled):null;
+  return {id:c.id,standing,terms,settled,remaining,status,overdue,due,events:evs.map(e=>e.id),parts,unmeasured,measurements};
+}
+
+// ---------- Level-1 checks (structural subset + full integrity rules) ----------
+const ENUMS={agentKind:['person','organization','system','autonomous_agent'],astKind:['observation','estimate','judgment'],astStatus:['proposed','accepted','rejected','superseded'],relType:['duality','reciprocal','derives_from','supports','part_of','corrects','duplicates','relates_to'],dir:['increase','decrease','transfer'],unitType:['currency','token','quantity']};
+const REF_FIELDS={agent:[['operated_by','agent']],resource:[],policy:[],agreement:[['parties[]','agent'],['commitments[]','commitment'],['evidence[]','evidence']],evidence:[['describes[]',null]],commitment:[['obligor','agent'],['obligee','agent'],['agreement','agreement'],['terms.resource','resource']],assertion:[['subject',null],['subject.record',null],['asserted_by','agent'],['evidence[]','evidence'],['supersedes','assertion'],['approvals[].agent','agent']],event:[['participants[].agent','agent'],['flows[].resource','resource'],['flows[].from_agent','agent'],['flows[].to_agent','agent'],['settles[]','commitment'],['fulfills[]','commitment'],['evidence[]','evidence'],['subject',null]],relationship:[['from',null],['to',null]]};
+function* walkPath(v,parts){ if(!parts.length){ if(typeof v==='string') yield v; return; } const [h,...rest]=parts; if(h.endsWith('[]')){ const arr=v&&v[h.slice(0,-2)]; if(Array.isArray(arr)) for(const x of arr) yield* walkPath(x,rest); } else if(v&&typeof v==='object'&&h in v) yield* walkPath(v[h],rest); }
+const DEC=/^-?[0-9]+(\.[0-9]+)?$/, TS=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/, DATE=/^\d{4}-\d{2}-\d{2}$/, HEX64=/^[0-9a-f]{64}$/;
+function checkDocument(doc){
+  const out=[]; const add=(name,errs,note)=>out.push({name,ok:!errs.length,errors:errs,note});
+  const s=[];
+  if(doc.openrea_version!=='0.1-draft') s.push('openrea_version must be "0.1-draft"');
+  if(!Array.isArray(doc.records)||!doc.records.length) s.push('records must be a non-empty array');
+  const recs=Array.isArray(doc.records)?doc.records:[];
+  const req=(r,keys)=>{ for(const k of keys) if(!(k in r)) s.push(`${r.id||'(no id)'}: missing ${k}`); };
+  const q=(r,path,qty)=>{ if(!qty||typeof qty!=='object'){ s.push(`${r.id}: ${path} must be a quantity object`); return; } if(typeof qty.amount!=='string'||!DEC.test(qty.amount)) s.push(`${r.id}: ${path}.amount must be a string-encoded decimal (got ${JSON.stringify(qty.amount)})`); if(!ENUMS.unitType.includes(qty.unit_type)) s.push(`${r.id}: ${path}.unit_type invalid`); };
+  for(const r of recs){
+    if(!TYPES.includes(r.record_type)){ s.push(`${r.id||'?'}: unknown record_type ${r.record_type}`); continue; }
+    req(r,['id','recorded_at']); if(r.recorded_at&&!TS.test(r.recorded_at)) s.push(`${r.id}: recorded_at is not an RFC 3339 timestamp`);
+    switch(r.record_type){
+      case 'resource': req(r,['kind','unit']); break;
+      case 'agent': req(r,['kind','name']); if(!ENUMS.agentKind.includes(r.kind)) s.push(`${r.id}: agent.kind invalid`); if(r.kind==='autonomous_agent'&&!r.operated_by) s.push(`${r.id}: autonomous_agent requires operated_by (SPEC §4.2)`); break;
+      case 'event': req(r,['event_type','occurred_at']); if(!r.flows&&!r.subject) s.push(`${r.id}: event needs flows or subject`); for(const [i,f] of (r.flows||[]).entries()){ if(!f.resource||!f.direction||!f.quantity) s.push(`${r.id}: flows[${i}] incomplete`); if(f.direction&&!ENUMS.dir.includes(f.direction)) s.push(`${r.id}: flows[${i}].direction invalid`); q(r,`flows[${i}].quantity`,f.quantity); } break;
+      case 'commitment': req(r,['commitment_type','obligor','obligee','terms','due']); if(r.terms&&!r.terms.quantity&&!r.terms.resource) s.push(`${r.id}: terms needs quantity and/or resource`); if(r.terms&&r.terms.quantity) q(r,'terms.quantity',r.terms.quantity); break;
+      case 'agreement': req(r,['parties']); break;
+      case 'evidence': req(r,['source','received_at']); if(!r.content_hash&&!r.external_locator) s.push(`${r.id}: evidence needs content_hash and/or external_locator`); if(r.content_hash&&(r.content_hash.algorithm!=='sha256'||!HEX64.test(r.content_hash.value||''))) s.push(`${r.id}: content_hash must be sha256 with a 64-hex value`); break;
+      case 'assertion': req(r,['subject','asserted_by','asserted_at','kind','status']); if(!ENUMS.astKind.includes(r.kind)) s.push(`${r.id}: kind invalid`); if(!ENUMS.astStatus.includes(r.status)) s.push(`${r.id}: status invalid`); if((r.kind==='estimate'||r.kind==='judgment')&&!r.basis) s.push(`${r.id}: ${r.kind} requires basis (SPEC §9)`); if(r.confidence!=null&&(r.confidence<0||r.confidence>1)) s.push(`${r.id}: confidence out of range`); break;
+      case 'policy': req(r,['framework','version','applies_when','outputs']); break;
+      case 'relationship': req(r,['from','to','type']); if(!ENUMS.relType.includes(r.type)) s.push(`${r.id}: relationship.type invalid`); break;
+    }
+  }
+  add('Schema shape (subset of the JSON Schema: required fields, enums, string-decimal amounts, conditional rules)',s,'The repository validator applies the full JSON Schema; this demo checks the load-bearing parts.');
+  const ids={}, types={}; const e1=[]; for(const r of recs){ if(r.id in ids) e1.push(`duplicate id ${r.id}`); ids[r.id]=r; types[r.id]=r.record_type; } add('Id uniqueness (§3.3)',e1);
+  const e2=[]; for(const r of recs){ for(const [path,exp] of (REF_FIELDS[r.record_type]||[])){ for(const ref of walkPath(r,path.split('.'))){ if(!(ref in ids)) e2.push(`${r.id}: ${path} → dangling ref ${ref}`); else if(exp&&types[ref]!==exp) e2.push(`${r.id}: ${path} → ${ref} is a ${types[ref]}, expected ${exp}`); } } }
+  for(const r of recs){ if(r.record_type==='relationship'&&(r.type==='duality'||r.type==='reciprocal')){ const exp=r.type==='duality'?'event':'commitment'; if(r.from===r.to) e2.push(`${r.id}: ${r.type} from and to must differ`); for(const end of ['from','to']){ const ref=r[end]; if(ref in types&&types[ref]!==exp) e2.push(`${r.id}: ${r.type} ${end} → ${ref} is a ${types[ref]}, expected ${exp}`); } } }
+  add('Referential integrity incl. typed references and exchange pairings (§5, §4.9)',e2);
+  const e3=[]; const sup={}; for(const r of recs) if(r.record_type==='assertion'&&r.supersedes) sup[r.id]=r.supersedes; for(const start of Object.keys(sup)){ const seen=new Set(); let cur=start; while(cur in sup){ if(seen.has(cur)){ e3.push(`cyclic supersedes chain involving ${start}`); break;} seen.add(cur); cur=sup[cur]; } } add('Supersession acyclicity (§7)',uniq(e3));
+  const e4=[]; const acc={}; for(const r of recs){ if(r.record_type!=='assertion'||r.status!=='accepted') continue; const key=typeof r.subject==='object'?`${r.subject.record}#${r.subject.attribute}`:`${r.subject}#`; const claim=JSON.stringify(sortKeys(r.claim||{})); if(key in acc&&acc[key][1]!==claim) e4.push(`contradictory accepted assertions on ${key}: ${acc[key][0]} vs ${r.id} (neither superseded)`); if(!(key in acc)) acc[key]=[r.id,claim]; } add('No contradictory accepted assertions on the same {record, attribute} (§5)',e4);
+  return out;
+}
+function sortKeys(o){ if(Array.isArray(o)) return o.map(sortKeys); if(o&&typeof o==='object'){ const r={}; for(const k of Object.keys(o).sort()) r[k]=sortKeys(o[k]); return r; } return o; }
+
+// ---------- projections ----------
+function resolveAgent(v,ctx){ return v==='reporting_entity'?ctx.entity:v; }
+function awMatches(aw,rec,ctx){
+  for(const [k,v] of Object.entries(aw||{})){
+    switch(k){
+      case 'record_type': if(rec.record_type!==v) return false; break;
+      case 'event_type': if(rec.event_type!==v) return false; break;
+      case 'event_type_in': if(!v.includes(rec.event_type)) return false; break;
+      case 'commitment_type': if(rec.commitment_type!==v) return false; break;
+      case 'obligor': if(rec.obligor!==resolveAgent(v,ctx)) return false; break;
+      case 'obligee': if(rec.obligee!==resolveAgent(v,ctx)) return false; break;
+      case 'flow_unit_type': if(!(rec.flows||[]).some(f=>f.quantity&&f.quantity.unit_type===v)) return false; break;
+      case 'flow_unit_type_in': if(!(rec.flows||[]).some(f=>f.quantity&&v.includes(f.quantity.unit_type))) return false; break;
+      case 'has_attribute': if(!attrAt(ctx.M,rec.id,v,ctx.T)) return false; break;
+      case 'settles_commitment_denominated_in': if(!(rec.settles||[]).some(id=>ctx.M.byId[id]?.terms?.quantity?.unit_type===v)) return false; break;
+      default: break; // keys the logic itself interprets (e.g. reciprocal_commitment_fulfilled) or unknown: not a filter here
+    }
+  }
+  return true;
+}
+function agentName(M,id){ return M.byId[id]?.name||id; }
+function entityLabel(M,id){ const a=M.byId[id]; return a?a.name:id; }
+function counterparty(M,e,ctx){ const p=(e.participants||[]).find(x=>x.agent!==ctx.entity); if(p) return p.agent; for(const f of (e.flows||[])){ if(f.from_agent&&f.from_agent!==ctx.entity) return f.from_agent; if(f.to_agent&&f.to_agent!==ctx.entity) return f.to_agent; } return null; }
+function evidenceFor(M,recId,T){ const ids=new Set((M.evidenceDescribing[recId]||[]).filter(e=>visibleAt(e,T)).map(e=>e.id)); const rec=M.byId[recId]; for(const e of (rec?.evidence||[])) ids.add(e); for(const a of (M.assertionsOn[recId]||[])) if(visibleAt(a,T)&&assertionStatusAt(M,a,T)==='accepted') for(const e of (a.evidence||[])) ids.add(e); return [...ids]; }
+function acceptedAssertionIds(M,recId,T){ return (M.assertionsOn[recId]||[]).filter(a=>visibleAt(a,T)&&assertionStatusAt(M,a,T)==='accepted').map(a=>a.id); }
+
+const POLICY_LOGIC={
+  'policies/us-gaap/digital-asset-settlement@0.1': { over:'event', run(ev,pol,ctx){
+      const M=ctx.M; const out=[]; const flows=(ev.flows||[]).filter(f=>f.quantity.unit_type==='token'&&f.direction!=='increase');
+      for(const cid of (ev.settles||[])){ const c=M.byId[cid]; if(!c) continue; const terms=effectiveTerms(M,c,ctx.T); const unit=terms.unit||'USD'; const key='settlement_value_'+unit.toLowerCase(); const meas=attrAt(M,ev.id,key,ctx.T);
+        if(!meas){ out.push({blocked:true,record:ev.id,reason:`required measurement basis missing: no accepted assertion on {${ev.id}, ${key}} (policy.required_evidence: ${(pol.required_evidence||[]).join(', ')})`}); continue; }
+        const measured=String(meas.value); const token=flows[0]?.quantity; const relief=measured; const lines=[{account:'Accounts payable',debit:relief,credit:'',currency:unit},{account:'Digital assets – '+(token?.unit||'token'),debit:'',credit:measured,currency:unit}];
+        const diff=subAmt(terms.amount||measured,measured); if(cmpAmt(diff,'0')!==0){ lines.push(cmpAmt(diff,'0')>0?{account:'Gain on digital asset settlement',debit:'',credit:diff,currency:unit}:{account:'Loss on digital asset settlement',debit:subAmt('0',diff),credit:'',currency:unit}); }
+        out.push({record:ev.id,date:isoDate(ev.occurred_at),lines,calc:`Measured settlement value ${fmtAmt(measured,unit)} (${meas.assertion.id}: ${esc(meas.assertion.claim?.rate||'')}) applied to relief of ${c.id} (${fmtAmt(terms.amount,unit)}); token flow ${token?fmtAmt(token.amount,token.unit):'—'} derecognized at measured value.`,
+          events:[ev.id],assertions:uniq([...acceptedAssertionIds(M,ev.id,ctx.T),meas.assertion.id]),evidence:evidenceFor(M,ev.id,ctx.T),commitments:[c.id]}); }
+      return out; } },
+  'policies/us-gaap/vendor-invoice-recognition@0.1': { over:'commitment', run(c,pol,ctx){
+      const M=ctx.M; const terms=effectiveTerms(M,c,ctx.T); const ev=evidenceFor(M,c.id,ctx.T); if(!ev.length) return [{blocked:true,record:c.id,reason:'required evidence missing: no evidence supports this commitment (policy.required_evidence: vendor invoice)'}];
+      const date=c.metadata?.invoice_date||isoDate(latestAcceptedWhole(M,c.id,ctx.T)?.asserted_at||c.recorded_at); const acct=c.metadata?.expense_account||'Operating expenses';
+      return [{record:c.id,date,lines:[{account:acct,debit:terms.amount,credit:'',currency:terms.unit},{account:'Accounts payable',debit:'',credit:terms.amount,currency:terms.unit}],
+        calc:`Canonical payment obligation of ${fmtAmt(terms.amount,terms.unit)} (amount per ${terms.source}${terms.source!=='stored terms'&&terms.stored!==terms.amount?`; stored description says ${fmtAmt(terms.stored,terms.unit)}`:''}); expense account from commitment metadata.`,
+        events:[],assertions:acceptedAssertionIds(M,c.id,ctx.T),evidence:ev,commitments:[c.id]}]; } },
+  'policies/us-gaap/fiat-settlement@0.1': { over:'event', run(e,pol,ctx){
+      const M=ctx.M; const out=[]; for(const f of (e.flows||[])){ if(f.quantity.unit_type!=='currency') continue; const amt=f.quantity.amount, unit=f.quantity.unit; const inflow=f.direction==='increase'||(f.direction==='transfer'&&f.to_agent===ctx.entity); const cash='Cash – operating'; const settles=(e.settles||[]).map(id=>M.byId[id]).filter(Boolean);
+        let other, note; if(settles.length){ const payable=settles.some(c=>c.obligor===ctx.entity); other=payable?'Accounts payable':'Accounts receivable'; note=`${inflow?'Receipt':'Disbursement'} settling ${settles.map(c=>c.id).join(', ')} (${payable?'our payable':'customer receivable'}).`; } else { other=inflow?'Unapplied cash receipts':'Unapplied disbursements'; note='No commitment referenced by settles[]: posted as unapplied.'; }
+        const lines=inflow?[{account:cash,debit:amt,credit:'',currency:unit},{account:other,debit:'',credit:amt,currency:unit}]:[{account:other,debit:amt,credit:'',currency:unit},{account:cash,debit:'',credit:amt,currency:unit}];
+        out.push({record:e.id,date:isoDate(e.occurred_at),lines,calc:`${note} Flow ${f.direction} ${fmtAmt(amt,unit)} on ${M.byId[f.resource]?.description||f.resource}.`,events:[e.id],assertions:acceptedAssertionIds(M,e.id,ctx.T),evidence:evidenceFor(M,e.id,ctx.T),commitments:settles.map(c=>c.id)}); }
+      return out; } },
+  'policies/us-gaap/service-revenue@0.1': { over:'commitment', run(c,pol,ctx){
+      const M=ctx.M; const terms=effectiveTerms(M,c,ctx.T);
+      const rel=M.byType.relationship.find(r=>visibleAt(r,ctx.T)&&r.type==='reciprocal'&&(r.from===c.id||r.to===c.id)); const deliveryId=rel?(rel.from===c.id?rel.to:rel.from):null; const delivery=deliveryId?M.byId[deliveryId]:null;
+      if(!delivery) return [{blocked:true,record:c.id,reason:'no reciprocal performance commitment found (applies_when.reciprocal_commitment_fulfilled)',soft:true}];
+      const dd=deriveCommitment(M,delivery,ctx.T,ctx.D); if(dd.status!=='fulfilled'&&dd.status!=='settled') return [{blocked:true,record:c.id,reason:`reciprocal commitment ${delivery.id} is ${dd.status} as of ${ctx.D}: revenue not yet recognized`,soft:true}];
+      const judg=attrAt(M,c.id,'collectibility',ctx.T); if(!judg||judg.value!==true) return [{blocked:true,record:c.id,reason:'required judgment missing: no accepted collectibility judgment on {'+c.id+', collectibility} (policy.required_evidence)'}];
+      const ev=evidenceFor(M,c.id,ctx.T); if(!ev.length) return [{blocked:true,record:c.id,reason:'required evidence missing: customer invoice'}];
+      const perf=dd.events.map(id=>M.byId[id]); const date=perf.map(p=>p.effective_period?.end||isoDate(p.occurred_at)).sort().pop()||ctx.D; const acct=c.metadata?.revenue_account||'Service revenue';
+      return [{record:c.id,date,lines:[{account:'Accounts receivable',debit:terms.amount,credit:'',currency:terms.unit},{account:acct,debit:'',credit:terms.amount,currency:terms.unit}],
+        calc:`Performance obligation ${delivery.id} ${dd.status} by ${dd.events.join(', ')}; collectibility judged ${judg.value} (${judg.assertion.id}, basis stated); fee ${fmtAmt(terms.amount,terms.unit)} recognized at period end ${date}.`,
+        events:dd.events,assertions:uniq([...acceptedAssertionIds(M,c.id,ctx.T),judg.assertion.id,...dd.events.flatMap(id=>acceptedAssertionIds(M,id,ctx.T))]),evidence:uniq([...ev,...dd.events.flatMap(id=>evidenceFor(M,id,ctx.T))]),commitments:[c.id,delivery.id]}]; } },
+  'policies/us-gaap/opening-balances@0.1': { over:'resource', run(res,pol,ctx){ return openingLogic(res,pol,ctx,'Opening balance equity',true); } },
+  'policies/mgmt/opening-balances@0.1': { over:'resource', run(res,pol,ctx){ return openingLogic(res,pol,ctx,'Opening positions',false); } },
+  'policies/mgmt/cash-basis@0.1': { over:'event', run(e,pol,ctx){
+      const M=ctx.M; const out=[]; for(const f of (e.flows||[])){ if(!['currency','token'].includes(f.quantity.unit_type)) continue; const amt=f.quantity.amount, unit=f.quantity.unit; const inflow=f.direction==='increase'||(f.direction==='transfer'&&f.to_agent===ctx.entity); const res=M.byId[f.resource]; const cashAcct=f.quantity.unit_type==='token'?`Digital assets – ${unit}`:(res?.kind==='fiat_deposit'?'Cash – operating':`Cash – ${res?.description||f.resource}`); const cp=counterparty(M,e,ctx); const who=cp?agentName(M,cp):'counterparty';
+        const lines=inflow?[{account:cashAcct,debit:amt,credit:'',currency:unit},{account:`Cash received – ${who}`,debit:'',credit:amt,currency:unit}]:[{account:`Cash paid – ${who}`,debit:amt,credit:'',currency:unit},{account:cashAcct,debit:'',credit:amt,currency:unit}];
+        out.push({record:e.id,date:isoDate(e.occurred_at),lines,calc:`Cash-basis view: ${inflow?'inflow':'outflow'} of ${fmtAmt(amt,unit)} ${inflow?'from':'to'} ${who}; no accrual, no measurement.`,events:[e.id],assertions:acceptedAssertionIds(M,e.id,ctx.T),evidence:evidenceFor(M,e.id,ctx.T),commitments:e.settles||[]}); }
+      return out; } },
+};
+function openingLogic(res,pol,ctx,equityAcct,measureTokens){
+  const M=ctx.M; const ob=attrAt(M,res.id,'opening_balance',ctx.T); if(!ob) return [];
+  const qty=String(ob.value); const unit=ob.assertion.claim?.unit||res.unit; const date=ob.assertion.claim?.as_of||isoDate(ob.assertion.asserted_at); const isToken=res.kind==='token';
+  let amount=qty, cur=unit, calc=`Opening position ${fmtAmt(qty,unit)} per ${ob.assertion.id} (${res.description||res.id}).`, asserts=[ob.assertion.id];
+  if(isToken&&measureTokens){ const v=attrAt(M,res.id,'opening_value_usd',ctx.T); if(!v) return [{blocked:true,record:res.id,reason:'required measurement basis missing: no accepted assertion on {'+res.id+', opening_value_usd}'}]; amount=String(v.value); cur='USD'; calc+=` Measured at ${fmtAmt(amount,'USD')} (${v.assertion.id}, basis stated).`; asserts.push(v.assertion.id); }
+  const acct=isToken?`Digital assets – ${unit}`:(res.kind==='fiat_deposit'?'Cash – operating':`Resource – ${res.description||res.id}`);
+  return [{record:res.id,date,lines:[{account:acct,debit:amount,credit:'',currency:cur},{account:equityAcct,debit:'',credit:amount,currency:cur}],calc,events:[],assertions:asserts,evidence:evidenceFor(M,res.id,ctx.T),commitments:[]}];
+}
+function runProjection(M,T,D,framework,entity){
+  const ctx={M,T,D,entity}; const entries=[], blocked=[], notes=[];
+  const pols=M.byType.policy.filter(p=>visibleAt(p,T)&&p.framework===framework);
+  for(const pol of pols){ const logic=POLICY_LOGIC[pol.logic_ref]; if(!logic){ notes.push(`${pol.id}: no executable logic for logic_ref ${pol.logic_ref||'(none)'} — outputs ${pol.outputs.join(', ')} cannot be produced by this demo.`); continue; }
+    const pool=logic.over==='event'?M.byType.event:logic.over==='resource'?M.byType.resource:M.byType.commitment;
+    const cands=pool.filter(r=>visibleAt(r,T)&&['canonical','declared'].includes(standingAt(M,r,T))&&awMatches(pol.applies_when,r,ctx));
+    for(const rec of cands){ for(const o of logic.run(rec,pol,ctx)){ if(o.blocked){ blocked.push({policy:pol.id,version:pol.version,record:o.record,reason:o.reason,soft:!!o.soft}); continue; } if(o.date>D) continue; entries.push({id:`${pol.id}@${pol.version}:${o.record}`,date:o.date,framework,policy:pol.id,version:pol.version,logic_ref:pol.logic_ref,record:o.record,lines:o.lines,calc:o.calc,events:o.events,assertions:o.assertions,evidence:o.evidence,commitments:o.commitments||[],inputs:uniq([...(o.events||[]),...(o.commitments||[]),...(o.assertions||[]),...(o.evidence||[]),`${pol.id}@${pol.version}`])}); } } }
+  entries.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id<b.id?-1:a.id>b.id?1:0);
+  return {entries,blocked,notes,policies:pols.map(p=>p.id)};
+}
+function trialBalance(entries){ const m={}; for(const e of entries) for(const l of e.lines){ const k=l.account+'|'+l.currency; m[k]=m[k]||{account:l.account,currency:l.currency,debit:'0',credit:'0',entries:new Set()}; if(l.debit) m[k].debit=addAmt(m[k].debit,l.debit); if(l.credit) m[k].credit=addAmt(m[k].credit,l.credit); m[k].entries.add(e.id); } return Object.values(m).map(x=>({...x,balance:subAmt(x.debit,x.credit),entries:[...x.entries]})).sort((a,b)=>sectionOf(a.account)-sectionOf(b.account)||(a.account<b.account?-1:1)); }
+function sectionOf(acct){ const a=acct.toLowerCase(); if(/^cash –|^digital assets|receivable|unapplied disb|^resource –/.test(a)) return 0; if(/payable|unapplied cash|deposit/.test(a)) return 1; if(/equity|opening positions/.test(a)) return 2; if(/revenue|cash received|^gain/.test(a)) return 3; return 4; }
+const SECTION_NAMES=['Assets','Liabilities','Equity / opening positions','Revenue / inflows','Expenses / outflows'];
+function projectionCanonical(proj){ return JSON.stringify(proj.entries.map(e=>({id:e.id,date:e.date,framework:e.framework,policy:e.policy,version:e.version,lines:e.lines,inputs:e.inputs.slice().sort()}))); }
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+const S={docKey:null,doc:null,M:null,T:0,tIdx:0,D:'',entity:null,tab:'story',framework:null,showFuture:true,playing:null,checks:[]};
+const $=sel=>document.querySelector(sel);
+const TABS=[['story','Story'],['facts','Facts'],['obligations','Obligations'],['books','Books'],['checks','Checks'],['export','Export'],['notes','Notes']];
+
+function loadDoc(key,docObj){
+  S.docKey=key; S.doc=docObj; S.M=buildModel(docObj); S.checks=checkDocument(docObj);
+  const M=S.M; S.tIdx=M.moments.length-1; S.T=M.moments[S.tIdx]||Date.now();
+  S.D=docObj.demo?.period?.end||M.maxDate; S.entity=docObj.demo?.reporting_entity||(M.byType.agent.find(a=>a.kind==='organization')||M.byType.agent[0]||{}).id||null;
+  const fws=uniq(M.byType.policy.map(p=>p.framework)); S.framework=fws.includes('US_GAAP')?'US_GAAP':(fws[0]||null);
+  const es=$('#entitySel'); es.innerHTML=M.byType.agent.map(a=>`<option value="${esc(a.id)}">${esc(a.name)} (${esc(a.kind)})</option>`).join(''); es.value=S.entity||'';
+  const r=$('#tRange'); r.max=Math.max(0,M.moments.length-1); r.value=S.tIdx; $('#dInput').value=S.D;
+  renderAll();
+}
+function setT(idx){ const M=S.M; idx=Math.max(0,Math.min(M.moments.length-1,idx)); S.tIdx=idx; S.T=M.moments[idx]; $('#tRange').value=idx; renderAll(); }
+function renderAll(){ renderClock(); renderConf(); renderTabs(); renderMain(); }
+function renderConf(){ const bad=S.checks.filter(c=>!c.ok).length; $('#confBadge').innerHTML=bad?`<span class="badge b-bad">Level 1: ${bad} check(s) failing</span>`:`<span class="badge b-ok">Level 1 checks pass</span>`; }
+function renderClock(){ const M=S.M; $('#tReadout').textContent=`${fmtT(S.T)}  (moment ${S.tIdx+1} of ${M.moments.length}${S.tIdx===M.moments.length-1?' — now':''})`; $('#dInput').value=S.D; }
+function renderTabs(){ $('#tabBar').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join(''); }
+function renderMain(){ const m=$('#main'); switch(S.tab){ case 'story': m.innerHTML=viewStory(); break; case 'facts': m.innerHTML=viewFacts(); break; case 'obligations': m.innerHTML=viewObligations(); break; case 'books': m.innerHTML=viewBooks(); break; case 'checks': m.innerHTML=viewChecks(); break; case 'export': m.innerHTML=viewExport(); afterExport(); break; case 'notes': m.innerHTML=viewNotes(); break; } }
+const idLink=id=>`<a href="#" class="id" data-id="${esc(id)}">${esc(id)}</a>`;
+const pill=(status)=>{ const cls={accepted:'b-ok',canonical:'b-ok',settled:'b-ok',fulfilled:'b-ok',proposed:'b-warn','partially settled':'b-warn',open:'b-accent',rejected:'b-bad',cancelled:'b-bad',withdrawn:'b-bad',superseded:'b-grey',declared:'b-grey','settlement recorded (unmeasured)':'b-warn'}[status]||'b-grey'; return `<span class="badge ${cls}">${esc(status)}</span>`; };
+
+// ----- Story -----
+function momentHappenings(M,t,prevT){
+  const items=[]; const recs=M.records.filter(r=>ms(r.recorded_at)===t);
+  for(const r of recs){ items.push(narrate(M,r,t)); }
+  for(const a of M.byType.assertion){ for(const ap of (a.approvals||[])){ if(ms(ap.at)===t&&ms(a.recorded_at)<t){ const subj=typeof a.subject==='string'?a.subject:`${a.subject.record} · ${a.subject.attribute}`; items.push({tag:ap.action==='accepted'?'accepted':'rejected',cls:ap.action==='accepted'?'t-ok':'t-bad',text:`${esc(agentName(M,ap.agent))} ${ap.action} ${idLink(a.id)} → ${idLink(typeof a.subject==='string'?a.subject:a.subject.record)}${typeof a.subject==='object'?' · '+esc(a.subject.attribute):''} ${ap.action==='accepted'?'is now canonical':''}`}); } } }
+  return items;
+}
+function narrate(M,r,t){
+  const n=id=>esc(agentName(M,id));
+  switch(r.record_type){
+    case 'agent': return {tag:'agent',cls:'t-ag',text:`Agent registered: <b>${esc(r.name)}</b> (${esc(r.kind)}${r.operated_by?`, operated by ${n(r.operated_by)}`:''}) ${idLink(r.id)}`};
+    case 'resource': return {tag:'resource',cls:'t-ev',text:`Resource declared: <b>${esc(r.description||r.id)}</b> — ${esc(r.kind)}, unit ${esc(r.unit)} ${idLink(r.id)}`};
+    case 'agreement': return {tag:'agreement',cls:'t-ev',text:`Agreement recorded between ${(r.parties||[]).map(n).join(' and ')}${r.evidence?` — evidence ${r.evidence.map(idLink).join(', ')}`:''} ${idLink(r.id)} <span class="muted">(standing: proposed until an assertion is accepted)</span>`};
+    case 'evidence': return {tag:'evidence',cls:'t-ev',text:`Evidence received: ${esc(r.source)} — ${r.external_locator?`<span class="mono">${esc(r.external_locator.type)} ${esc((r.external_locator.tx_hash||r.external_locator.uri||'').slice(0,14))}…</span>`:''} ${r.content_hash?`<span class="mono">sha256 ${esc(r.content_hash.value.slice(0,12))}…</span>`:''} ${idLink(r.id)}`};
+    case 'commitment': { const q=r.terms?.quantity; return {tag:'commitment',cls:'t-ev',text:`Commitment described: <b>${esc(r.commitment_type)}</b> — ${n(r.obligor)} owes ${n(r.obligee)} ${q?fmtAmt(q.amount,q.unit):esc(r.terms?.resource||'')}${r.terms?.for?` for “${esc(r.terms.for)}”`:''}, due ${esc(dueDate(r))} ${idLink(r.id)} <span class="muted">(a description; standing comes from assertions)</span>`}; }
+    case 'event': { const fl=(r.flows||[]).map(f=>`${esc(f.direction)} ${fmtAmt(f.quantity.amount,f.quantity.unit)} of ${esc(M.byId[f.resource]?.description||f.resource)}`).join('; '); return {tag:'event',cls:'t-ev',text:`Event described: <b>${esc(r.event_type)}</b> at ${esc(r.occurred_at)}${fl?` — ${fl}`:''}${r.settles?` — settles ${r.settles.map(idLink).join(', ')}`:''}${r.fulfills?` — fulfills ${r.fulfills.map(idLink).join(', ')}`:''} ${idLink(r.id)} <span class="muted">(a proposal until an assertion is accepted)</span>`}; }
+    case 'assertion': { const who=M.byId[r.asserted_by]; const st=assertionStatusAt(M,r,t); const subj=typeof r.subject==='string'?idLink(r.subject):`${idLink(r.subject.record)} · ${esc(r.subject.attribute)}`; const kindTag=r.kind==='observation'?'observes':r.kind==='estimate'?'estimates':'judges';
+      return {tag:who?.kind==='autonomous_agent'?'agent':who?.kind==='system'?'system':'human',cls:who?.kind==='person'?'t-ok':'t-ag',text:`<b>${esc(who?.name||r.asserted_by)}</b>${who?.kind==='autonomous_agent'?' (autonomous agent)':who?.kind==='system'?' (system)':''} ${kindTag}${r.confidence!=null?` (confidence ${r.confidence})`:''}: ${subj} — <span class="mono">${esc(JSON.stringify(r.claim||{}))}</span>${r.basis?`<br><span class="muted">basis: ${esc(r.basis)}</span>`:''}${r.supersedes?`<br><span class="muted">supersedes ${idLink(r.supersedes)}</span>`:''} → ${pill(st)} ${idLink(r.id)}`}; }
+    case 'policy': return {tag:'policy',cls:'t-book',text:`Policy registered: ${idLink(r.id)} — ${esc(r.framework)} v${esc(r.version)} → ${(r.outputs||[]).map(esc).join(', ')}${r.logic_ref?` <span class="mono muted">${esc(r.logic_ref)}</span>`:''}`};
+    case 'relationship': return {tag:r.type,cls:'t-ev',text:`Relationship: <b>${esc(r.type)}</b> ${idLink(r.from)} ↔ ${idLink(r.to)} ${idLink(r.id)}`};
+  }
+  return {tag:r.record_type,cls:'t-ev',text:idLink(r.id)};
+}
+function snapshot(M,T,D,entity,fw){ const proj=fw?runProjection(M,T,D,fw,entity):{entries:[]}; const cs=M.byType.commitment.filter(c=>visibleAt(c,T)).map(c=>deriveCommitment(M,c,T,D)); const tb=trialBalance(proj.entries); const bal=a=>{const x=tb.find(r=>r.account===a); return x?x.balance:null;}; return {proj,cs,tb,open:cs.filter(c=>c.status==='open'||c.status==='partially settled').length,ap:bal('Accounts payable'),ar:bal('Accounts receivable'),cash:bal('Cash – operating'),da:tb.filter(r=>r.account.startsWith('Digital assets')).map(r=>natural(r.balance,r.currency)).join(' ')}; }
+function natural(bal,unit){ if(bal==null) return '—'; return cmpAmt(bal,'0')<0?`(${fmtAmt(subAmt('0',bal),unit)}) cr`:fmtAmt(bal,unit); }
+function viewStory(){
+  const M=S.M; const fw=S.framework; const fws=uniq(M.byType.policy.map(p=>p.framework)); let prev=null;
+  const cards=M.moments.map((t,i)=>{ const items=momentHappenings(M,t); const cur=snapshot(M,t,S.D,S.entity,fw); const consequences=[];
+      if(prev){ const prevById=Object.fromEntries(prev.cs.map(c=>[c.id,c])); for(const c of cur.cs){ const p=prevById[c.id]; if(!p) continue; if(p.status!==c.status||p.standing!==c.standing) consequences.push(`<li><span class="tag t-warn">obligation</span><span>${idLink(c.id)}: ${pill(p.standing==='canonical'?p.status:p.standing)} → ${pill(c.standing==='canonical'?c.status:c.standing)}</span></li>`); if(p.terms.amount!==c.terms.amount) consequences.push(`<li><span class="tag t-warn">re-read</span><span>${idLink(c.id)} canonical amount ${fmtAmt(p.terms.amount,p.terms.unit)} → <b>${fmtAmt(c.terms.amount,c.terms.unit)}</b> (per ${idLink(c.terms.source)})</span></li>`); }
+        const prevE=Object.fromEntries(prev.proj.entries.map(e=>[e.id,JSON.stringify(e.lines)])); for(const e of cur.proj.entries){ const was=prevE[e.id]; const now=JSON.stringify(e.lines); if(was===now) continue; consequences.push(`<li><span class="tag t-book">${esc(fw||'books')}</span><span>${was?'Re-projected':'Projected'} by ${idLink(e.policy)}@${esc(e.version)}: ${e.lines.map(l=>`${l.debit?'Dr':'Cr'} ${esc(l.account)} ${fmtAmt(l.debit||l.credit,l.currency)}`).join(' / ')}${was?' <span class="muted">(lines changed because an input assertion was superseded)</span>':''}</span></li>`); } }
+      prev=cur;
+      const state=`open obligations ${cur.open} · AP ${cur.ap!=null?natural(subAmt('0',cur.ap)):'—'} · AR ${natural(cur.ar)} · Cash ${natural(cur.cash)}${cur.da?` · Digital assets ${esc(cur.da)}`:''} <span class="muted">(${esc(fw||'no framework')}, as of ${esc(S.D)})</span>`;
+      return `<div class="moment ${i===S.tIdx?'current':''} ${i>S.tIdx?'future':''}" data-moment="${i}" role="button" tabindex="0"><div class="when"><b>${esc(isoDate(new Date(t).toISOString()))}</b>${esc(fmtT(t).slice(11))}<br><span class="muted">moment ${i+1}</span></div><div><ul>${items.map(x=>`<li><span class="tag ${x.cls}">${esc(x.tag)}</span><span>${x.text}</span></li>`).join('')}${consequences.join('')}</ul><div class="state">${state}</div></div></div>`; }).join('');
+  return `<h2>The story, one system-time moment at a time</h2><p class="lede">Each card is a moment the store learned something (a record's <code>recorded_at</code> or an approval's <code>at</code>). Click a card to set T there — every other tab then answers “what did we believe as of T?”. Below each card, the consequences the engine derives at that moment: obligation status changes, re-read amounts, and entries the ${esc(fw||'')} policies project. Press <b>Play</b> in the clock bar to replay.</p>${fws.length>1?`<div class="frame">${fws.map(f=>`<button data-fw="${esc(f)}" aria-pressed="${S.framework===f}">${esc(f)} books</button>`).join('')}</div>`:''}<div class="feed">${cards}</div>`;
+}
+// ----- Facts -----
+function summarize(M,r){ switch(r.record_type){ case 'agent': return `${esc(r.name)} — ${esc(r.kind)}${r.operated_by?`, operated by ${esc(agentName(M,r.operated_by))}`:''}${r.roles?` · roles: ${r.roles.map(esc).join(', ')}`:''}`; case 'resource': return `${esc(r.description||'')} — ${esc(r.kind)}, ${esc(r.unit)}`; case 'agreement': return `parties ${(r.parties||[]).map(p=>esc(agentName(M,p))).join(', ')}${r.effective_period?` · ${esc(r.effective_period.start)} → ${esc(r.effective_period.end||'')}`:''}${r.commitments?` · commitments ${r.commitments.map(idLink).join(', ')}`:''}`; case 'evidence': return `${esc(r.source)}${r.content_hash?` · <span class="mono">sha256 ${esc(r.content_hash.value.slice(0,16))}…</span>`:''}${r.external_locator?` · <span class="mono">${esc(r.external_locator.type)}</span>`:''}`; case 'commitment': { const q=r.terms?.quantity; return `${esc(r.commitment_type)}: ${esc(agentName(M,r.obligor))} → ${esc(agentName(M,r.obligee))} ${q?fmtAmt(q.amount,q.unit):''} due ${esc(dueDate(r))}`; } case 'event': return `${esc(r.event_type)} @ ${esc(r.occurred_at)} — ${(r.flows||[]).map(f=>`${esc(f.direction)} ${fmtAmt(f.quantity.amount,f.quantity.unit)}`).join('; ')}${r.settles?` · settles ${r.settles.map(idLink).join(', ')}`:''}${r.fulfills?` · fulfills ${r.fulfills.map(idLink).join(', ')}`:''}`; case 'assertion': return `${esc(r.kind)} by ${esc(agentName(M,r.asserted_by))} on ${typeof r.subject==='string'?idLink(r.subject):idLink(r.subject.record)+' · '+esc(r.subject.attribute)} — <span class="mono">${esc(JSON.stringify(r.claim||{})).slice(0,90)}</span>`; case 'policy': return `${esc(r.framework)} v${esc(r.version)} → ${(r.outputs||[]).map(esc).join(', ')}`; case 'relationship': return `${esc(r.type)}: ${idLink(r.from)} ↔ ${idLink(r.to)}`; } return ''; }
+function viewFacts(){ const M=S.M; const T=S.T; const groups=TYPES.map(t=>{ const rs=M.byType[t]||[]; if(!rs.length) return ''; const rows=rs.map(r=>{ const vis=visibleAt(r,T); if(!vis&&!S.showFuture) return ''; let st=''; if(r.record_type==='assertion') st=vis?pill(assertionStatusAt(M,r,T)):pill('not yet known'); else if(['event','commitment','agreement'].includes(r.record_type)) st=vis?pill(standingAt(M,r,T)):pill('not yet known'); return `<tr class="${vis?'':'future'}"><td>${idLink(r.id)}</td><td>${summarize(M,r)}</td><td>${st}</td><td class="mono small">${esc(r.recorded_at)}</td></tr>`; }).join(''); return `<h3>${t} <span class="muted">(${rs.length})</span></h3><div class="tbl"><table><thead><tr><th>id</th><th>summary</th><th>standing / status at T</th><th>recorded_at</th></tr></thead><tbody>${rows}</tbody></table></div>`; }).join('');
+  return `<h2>Facts — every record in the document</h2><p class="lede">Records are descriptions. Events, commitments and agreements get their canonical standing from accepted assertions; assertions get their status from approvals and supersession, derived as of T. Records the store has not yet learned at T are dimmed. Click any id for the record, what asserts it, and what it references.</p><label class="small"><input type="checkbox" id="showFuture" ${S.showFuture?'checked':''}> show records not yet known at T</label>${groups}`; }
+// ----- Obligations -----
+function viewObligations(){ const M=S.M; const rows=M.byType.commitment.map(c=>{ const vis=visibleAt(c,S.T); if(!vis) return `<tr class="future"><td>${idLink(c.id)}</td><td colspan="7" class="muted">not yet known at T</td></tr>`; const d=deriveCommitment(M,c,S.T,S.D); const storedDiff=d.terms.stored&&d.terms.stored!==d.terms.amount; return `<tr><td>${idLink(c.id)}<br><span class="small muted">${esc(c.commitment_type)}</span></td><td>${esc(agentName(M,c.obligor))} → ${esc(agentName(M,c.obligee))}</td><td class="num">${fmtAmt(d.terms.amount,d.terms.unit)}${storedDiff?`<br><span class="small muted">stored ${fmtAmt(d.terms.stored,d.terms.unit)}; canonical per ${idLink(d.terms.source)}</span>`:''}</td><td class="mono">${esc(d.due)}${d.overdue?' <span class="badge b-bad">overdue</span>':''}</td><td>${pill(d.standing)}</td><td>${pill(d.status)}</td><td class="num">${fmtAmt(d.settled,d.terms.unit)}<br><span class="small muted">remaining ${d.remaining!=null?fmtAmt(d.remaining,d.terms.unit):'—'}</span></td><td class="small">${d.parts.map(p=>`${idLink(p.event)} ${fmtAmt(p.amount,d.terms.unit)}`).join('<br>')}${d.measurements.length?`<br><span class="muted">measured via ${d.measurements.map(idLink).join(', ')}</span>`:''}${d.unmeasured.length?`<br><span class="badge b-warn">unmeasured: ${d.unmeasured.map(esc).join(', ')}</span>`:''}</td></tr>`; }).join('');
+  const open=M.byType.commitment.filter(c=>visibleAt(c,S.T)).map(c=>deriveCommitment(M,c,S.T,S.D)).filter(d=>d.status==='open'||d.status==='partially settled');
+  return `<h2>Obligations — derived, never stored</h2><p class="lede">Level 2 query 1. Status is computed from the events whose <code>settles</code>/<code>fulfills</code> reference the commitment (canonical as of T, occurred on or before the as-of date) and from superseding assertions. When a settling flow is in another unit (USDC against a USD obligation), the engine looks for an accepted measurement assertion on {event, settlement_value_usd}.</p><div class="grid g3" style="margin-bottom:14px"><div class="card stat"><div class="k">Open or partially settled</div><div class="v">${open.length}</div><div class="s">as of ${esc(S.D)}, believed at ${esc(fmtT(S.T))}</div></div><div class="card stat"><div class="k">Remaining, by unit</div><div class="v">${(()=>{const m={};for(const d of open){ if(d.remaining!=null) m[d.terms.unit]=addAmt(m[d.terms.unit]||'0',d.remaining);} return Object.entries(m).map(([u,a])=>fmtAmt(a,u)).join(' · ')||'—';})()}</div><div class="s">sum of canonical terms less settled amounts</div></div><div class="card stat"><div class="k">Overdue</div><div class="v">${open.filter(d=>d.overdue).length}</div><div class="s">due date before the as-of date</div></div></div><div class="tbl"><table><thead><tr><th>commitment</th><th>obligor → obligee</th><th>canonical terms</th><th>due</th><th>standing</th><th>derived status</th><th>settled</th><th>settling / fulfilling events</th></tr></thead><tbody>${rows}</tbody></table></div>`; }
+// ----- Books -----
+function viewBooks(){ const M=S.M; const fws=uniq(M.byType.policy.map(p=>p.framework)); if(!fws.length) return `<h2>Books</h2><p class="lede">This document has no policy records, so nothing can be projected: in openREA the ledger is a projection of facts through versioned policies — without a policy there are facts, evidence and obligations, but no books. (Load the demo scenario to see five policies across two frameworks.)</p>`;
+  if(!fws.includes(S.framework)) S.framework=fws[0]; const proj=runProjection(M,S.T,S.D,S.framework,S.entity); const tb=trialBalance(proj.entries);
+  const sections=SECTION_NAMES.map((name,i)=>{ const rows=tb.filter(r=>sectionOf(r.account)===i); if(!rows.length) return ''; return `<tr><th colspan="4">${esc(name)}</th></tr>`+rows.map(r=>{ const credit=cmpAmt(r.balance,'0')<0; return `<tr><td><a href="#" class="id" data-acct="${esc(r.account)}|${esc(r.currency)}">${esc(r.account)}</a>${credit&&/receivable/i.test(r.account)?' <span class="small muted">(credit balance — receipts ahead of recognition; classification is a policy question)</span>':''}</td><td class="num">${fmtAmt(r.debit)}</td><td class="num">${fmtAmt(r.credit)}</td><td class="num">${credit?'('+fmtAmt(subAmt('0',r.balance))+')':fmtAmt(r.balance)} ${esc(r.currency)}</td></tr>`; }).join(''); }).join('');
+  const journal=proj.entries.map(e=>`<tr><td class="mono small">${esc(e.date)}</td><td>${idLink(e.policy)} <span class="small muted">v${esc(e.version)}</span><br><span class="small muted">${esc(e.record)}</span></td><td><div class="lines">${e.lines.map(l=>`<span class="acct">${l.debit?'':'&nbsp;&nbsp;&nbsp;'}${esc(l.account)}</span><span class="num">${l.debit?fmtAmt(l.debit):''}</span><span class="num">${l.credit?fmtAmt(l.credit):''}</span>`).join('')}</div></td><td><button class="btn small" data-why="${esc(e.id)}">Why is this here?</button></td></tr>`).join('');
+  const blocked=proj.blocked.map(b=>`<li><span class="badge ${b.soft?'b-grey':'b-warn'}">${b.soft?'not yet applicable':'withheld'}</span> ${idLink(b.policy)}@${esc(b.version)} on ${idLink(b.record)}: ${esc(b.reason)}</li>`).join('');
+  const notes=proj.notes.map(n=>`<li class="muted">${esc(n)}</li>`).join('');
+  return `<h2>Books — projections of the same facts</h2><p class="lede">Each framework is a separate, deterministic projection: (accepted facts, accepted estimates and judgments, policy set @ versions) → journal entries. Switch frameworks to see the same events produce accrual GAAP books or a cash-basis management view. Entries are dated in effective time and filtered by the as-of date; inputs are captured on every entry.</p><div class="frame">${fws.map(f=>`<button data-fw="${esc(f)}" aria-pressed="${S.framework===f}">${esc(f)}</button>`).join('')}</div><div class="grid g3" style="margin-bottom:14px"><div class="card stat"><div class="k">Policies in ${esc(S.framework)}</div><div class="v">${proj.policies.length}</div><div class="s">${proj.policies.map(idLink).join(', ')}</div></div><div class="card stat"><div class="k">Journal entries</div><div class="v">${proj.entries.length}</div><div class="s">as of ${esc(S.D)} · believed at ${esc(fmtT(S.T))}</div></div><div class="card stat"><div class="k">Projection hash</div><div class="v mono" id="projHash" style="font-size:12px;word-break:break-all">…</div><div class="s">SHA-256 of the canonical entry set — same inputs ⇒ same hash (§10)</div></div></div>
+  <h3>Statement lines (trial balance as of ${esc(S.D)})</h3><div class="tbl"><table><thead><tr><th>account</th><th class="num">debits</th><th class="num">credits</th><th class="num">balance</th></tr></thead><tbody>${sections||'<tr><td colspan="4" class="muted">no entries yet at this T / as-of date</td></tr>'}</tbody></table></div>
+  <h3>Journal</h3><div class="tbl"><table><thead><tr><th>date</th><th>policy · record</th><th>lines</th><th></th></tr></thead><tbody>${journal||'<tr><td colspan="4" class="muted">no entries yet</td></tr>'}</tbody></table></div>
+  ${blocked||notes?`<h3>Outputs withheld or not yet applicable</h3><ul class="small">${blocked}${notes}</ul>`:''}<div id="whyPanel"></div>`; }
+async function afterBooks(){ const el=$('#projHash'); if(!el) return; const proj=runProjection(S.M,S.T,S.D,S.framework,S.entity); el.textContent=(await sha256(projectionCanonical(proj))).slice(0,32)+'…'; }
+function whyPanel(entryId,acct){ const M=S.M; const proj=runProjection(M,S.T,S.D,S.framework,S.entity); const entries=acct?proj.entries.filter(e=>e.lines.some(l=>l.account+'|'+l.currency===acct)):proj.entries.filter(e=>e.id===entryId); if(!entries.length) return '';
+  const head=acct?`<h3>Why is this number here? — ${esc(acct.split('|')[0])}</h3><p class="small muted">${entries.length} journal entr${entries.length===1?'y':'ies'} contribute to this statement line. Each one walks back to its evidence:</p>`:`<h3>Why is this number here?</h3>`;
+  return head+entries.map(e=>{ const step=(lbl,body)=>`<div class="step"><div class="lbl">${lbl}</div><div>${body}</div></div>`; const pol=M.byId[e.policy];
+    return `<div class="card" style="margin-bottom:12px"><div class="chain">
+      ${step('Statement line',`${e.lines.map(l=>`<span class="mono">${esc(l.account)} ${l.debit?'Dr '+fmtAmt(l.debit,l.currency):'Cr '+fmtAmt(l.credit,l.currency)}</span>`).join(' · ')}<div class="arrow">↓ derived from</div>`)}
+      ${step('Journal entry',`<span class="mono">${esc(e.id)}</span> dated ${esc(e.date)} (${esc(e.framework)})<div class="arrow">↓ produced by</div>`)}
+      ${step('Policy + version',`${idLink(e.policy)} — ${esc(pol?.framework)} <b>v${esc(e.version)}</b> · logic <span class="mono">${esc(e.logic_ref||'')}</span><br><span class="small muted">applies_when ${esc(JSON.stringify(pol?.applies_when||{}))}${pol?.required_evidence?` · required evidence: ${pol.required_evidence.map(esc).join(', ')}`:''}</span><div class="arrow">↓ computed as</div>`)}
+      ${step('Calculation',`<span class="explain">${e.calc}</span><div class="arrow">↓ over these inputs</div>`)}
+      ${step('Economic events',e.events.length?e.events.map(id=>{const ev=M.byId[id]; return `${idLink(id)} — ${esc(ev.event_type)} @ ${esc(ev.occurred_at)}${(ev.flows||[]).map(f=>` · ${esc(f.direction)} ${fmtAmt(f.quantity.amount,f.quantity.unit)}`).join('')}`;}).join('<br>'):`<span class="muted">none — this entry is driven by a canonical commitment: ${e.commitments.map(idLink).join(', ')}</span>`)}
+      ${step('Assertions + approvals',e.assertions.map(id=>{const a=M.byId[id]; if(!a) return esc(id); const st=assertionStatusAt(M,a,S.T); return `${idLink(id)} — ${esc(a.kind)} by ${esc(agentName(M,a.asserted_by))}${a.confidence!=null?` (confidence ${a.confidence})`:''} ${pill(st)}${(a.approvals||[]).map(ap=>` · ${esc(ap.action)} by ${esc(agentName(M,ap.agent))} at <span class="mono">${esc(ap.at)}</span>`).join('')}${a.basis?`<br><span class="small muted">basis: ${esc(a.basis)}</span>`:''}`;}).join('<br>')||'<span class="muted">none</span>')}
+      ${step('Original evidence',e.evidence.map(id=>{const v=M.byId[id]; if(!v) return esc(id); return `${idLink(id)} — ${esc(v.source)}<br><span class="mono small">${v.content_hash?`sha256 ${esc(v.content_hash.value)}`:''}${v.external_locator?` · ${esc(v.external_locator.type)} ${esc(v.external_locator.chain||'')} ${esc(v.external_locator.tx_hash||v.external_locator.uri||'')}`:''}</span>`;}).join('<br>')||'<span class="muted">none</span>')}
+      </div><div class="small muted" style="margin-top:8px">inputs captured on the entry: <span class="mono">${e.inputs.map(esc).join(', ')}</span></div></div>`; }).join(''); }
+// ----- Checks -----
+function viewChecks(){ const items=S.checks.map(c=>`<li><span class="${c.ok?'ok-mark':'bad-mark'}">${c.ok?'✓':'✗'}</span><div><b>${esc(c.name)}</b>${c.note?`<div class="small muted">${esc(c.note)}</div>`:''}${c.errors.length?`<ul class="small" style="margin:6px 0 0 16px">${c.errors.slice(0,25).map(e=>`<li>${esc(e)}</li>`).join('')}${c.errors.length>25?`<li>… ${c.errors.length-25} more</li>`:''}</ul>`:''}</div></li>`).join('');
+  const bundled=DOCS[S.docKey]?.validated; return `<h2>Conformance checks — Level 1</h2><p class="lede">The same five checks as <code>tests/conformance/validate.py</code>, re-implemented in the browser: schema shape (a subset of the JSON Schema), id uniqueness, referential integrity with typed references and exchange-pairing rules, supersession acyclicity, and contradiction detection. ${bundled?`<b>This bundled document also passed the repository's own validator</b> (${esc(bundled)}).`:''}</p><ul class="checklist">${items}</ul><h3>Try your own document</h3><p class="small muted">Paste an openREA JSON document (or JSONL, one record per line). It is checked, then loaded into every tab. Nothing leaves your browser.</p><textarea id="pasteDoc" placeholder='{"openrea_version":"0.1-draft","records":[...]}'></textarea><div style="margin-top:8px;display:flex;gap:8px"><button class="btn primary" id="loadPasted">Check and load</button><span id="pasteMsg" class="small muted"></span></div>`; }
+// ----- Export -----
+function viewExport(){ return `<h2>Export and round-trip</h2><p class="lede">Level 2 query 4 in miniature. The export is the full record set as JSONL (one record per line; system time is not filtered — history travels with the data). Re-importing it and re-projecting must give the same projection hash: same inputs ⇒ byte-identical outputs. Evidence blobs would travel alongside, keyed by hash (§11).</p><div class="grid g3"><div class="card stat"><div class="k">Records</div><div class="v">${S.M.records.length}</div></div><div class="card stat"><div class="k">Projection hash (${esc(S.framework||'—')}, as of ${esc(S.D)}, T=${esc(fmtT(S.T))})</div><div class="v mono" id="expHash" style="font-size:12px;word-break:break-all">…</div></div><div class="card stat"><div class="k">Round-trip</div><div class="v" id="rtResult" style="font-size:14px">—</div><div class="s"><button class="btn small primary" id="rtBtn">Re-import the JSONL below and re-project</button></div></div></div><h3>JSONL export</h3><div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn small" id="copyJsonl">Copy JSONL</button><button class="btn small" id="copyJson">Copy document JSON</button></div><textarea id="jsonlBox" style="min-height:260px"></textarea>`; }
+function jsonl(M){ return M.records.map(r=>JSON.stringify(r)).join('\n'); }
+async function afterExport(){ const box=$('#jsonlBox'); if(!box) return; box.value=jsonl(S.M); const proj=runProjection(S.M,S.T,S.D,S.framework,S.entity); $('#expHash').textContent=await sha256(projectionCanonical(proj)); }
+function parseAny(text){ const t=text.trim(); if(t.startsWith('{')&&t.includes('"records"')){ return JSON.parse(t); } const lines=t.split(/\n+/).filter(Boolean).map(l=>JSON.parse(l)); return {openrea_version:'0.1-draft',records:lines}; }
+// ----- Notes -----
+function viewNotes(){ return `<div class="notes"><h2>What this demo implements — and what it interprets</h2><p class="lede">A small, complete implementation of the v0.1 draft's derived behaviours, in one file, over real openREA documents. It is a demo, not a conformant implementation: Level 2 fixtures do not exist yet, and the accounting policies are deliberately simple.</p>
+<h3>Implemented</h3><ul><li><b>Level 1 checks</b> — the five checks of <code>validate.py</code> (schema shape subset, id uniqueness, typed referential integrity and exchange-pairing rules, supersession acyclicity, contradiction detection).</li><li><b>Belief at T</b> (§6, Level 2 query 2) — every view filters on <code>recorded_at ≤ T</code> and derives assertion status as of T from <code>approvals[].at</code> and superseding assertions recorded by T.</li><li><b>Canonical standing</b> (§4.3, §7) — an event, commitment or agreement is canonical only while it has an accepted whole-record assertion; otherwise it is a proposal.</li><li><b>Derived commitment status</b> (§4.4, Level 2 query 1) — open / partially settled / settled (or fulfilled) / cancelled from settling and fulfilling events, with unit-mismatch settlement measured through accepted <code>settlement_value_&lt;unit&gt;</code> assertions.</li><li><b>Projections</b> (§10) — policy records whose <code>logic_ref</code> the demo knows are executed over canonical facts; entries capture their inputs; the projection hash shows determinism; frameworks (US_GAAP, MGMT) are parallel projections of the same facts.</li><li><b>“Why is this number here?”</b> (§8.3, Level 2 query 3) — statement line → entry → policy + version → calculation → events → assertions with approvers → evidence hashes / chain anchors.</li><li><b>Export / round-trip</b> (§11, Level 2 query 4) — JSONL export, re-import, re-project, compare hashes.</li></ul>
+<h3>Interpretations the draft leaves open (good issues to file)</h3><ul><li><b>Status as of T.</b> The stored <code>status</code> is the store's latest word; history is reconstructed from approval timestamps and supersession. An assertion recorded as <code>accepted</code> whose approval is timestamped later was, at the earlier T, <i>proposed</i>. (Touches open questions 4, 7, 9.)</li><li><b>Canonical amounts.</b> A commitment's stored <code>terms</code> are a description; the canonical amount comes from the latest accepted whole-record claim (<code>amount: "1180.00 USD"</code>) or an attribute assertion on <code>terms.quantity.amount</code>. The corrected Stratus invoice shows this: the record still says 1,810.00; the books say 1,180.00 — and said 1,810.00 before 21 August.</li><li><b>Measurement convention.</b> Settlement in another unit is bridged by an accepted estimate on <code>{event, settlement_value_&lt;unit&gt;}</code>, as the canonical example does.</li><li><b>Policy logic lives outside the record.</b> <code>logic_ref</code> names the executable rule; this demo's registry implements seven (opening balances, vendor invoices, fiat settlement, digital-asset settlement, service revenue, and two management-view rules). A policy whose logic is unknown produces no outputs and says so.</li><li><b>Simplified accounting.</b> Expense and revenue accounts come from commitment metadata; receipts ahead of recognition leave a credit balance in receivables rather than being reclassified to customer deposits; revenue is recognized at period end when the reciprocal performance commitment is fulfilled and collectibility is judged. Real policies would be richer; the point is where such choices live — in versioned policies, not in the facts.</li><li><b>Reporting entity</b> is a UI choice (defaulting to the document's demo hint or its first organization); perspective (increment/decrement) is evaluated against it.</li></ul>
+<h3>Documents bundled</h3><ul>${Object.entries(DOCS).map(([k,d])=>`<li><b>${esc(d.label)}</b> — ${esc(d.about||'')}${d.validated?` <span class="badge b-ok">passes validate.py</span>`:''}</li>`).join('')}</ul>
+<h3>Source</h3><p>Specification, schema, fixtures and validator: <a href="https://github.com/openrea/openrea">github.com/openrea/openrea</a> (v0.1 draft, Apache-2.0). This page is a single self-contained HTML file with no dependencies; nothing is sent anywhere.</p></div>`; }
+// ----- drawer -----
+function openRecord(id){ const M=S.M; const r=M.byId[id]; if(!r) return; const T=S.T; const vis=visibleAt(r,T); const asserts=(M.assertionsOn[id]||[]).map(a=>`<li>${idLink(a.id)} — ${esc(a.kind)} by ${esc(agentName(M,a.asserted_by))}${typeof a.subject==='object'?` on <i>${esc(a.subject.attribute)}</i>`:''} ${visibleAt(a,T)?pill(assertionStatusAt(M,a,T)):pill('not yet known')} <span class="mono small">${esc(JSON.stringify(a.claim||{})).slice(0,80)}</span></li>`).join('');
+  const ev=(M.evidenceDescribing[id]||[]).map(e=>`<li>${idLink(e.id)} — ${esc(e.source)}</li>`).join(''); const refs=(M.referencedBy[id]||[]).map(x=>`<li>${idLink(x.record)} <span class="muted small">via ${esc(x.field)}</span></li>`).join('');
+  let derived=''; if(r.record_type==='commitment'&&vis){ const d=deriveCommitment(M,r,T,S.D); derived=`<div class="card"><div class="kv"><div class="k">standing</div><div>${pill(d.standing)}</div><div class="k">derived status</div><div>${pill(d.status)}${d.overdue?' <span class="badge b-bad">overdue</span>':''}</div><div class="k">canonical terms</div><div>${fmtAmt(d.terms.amount,d.terms.unit)} <span class="muted small">(per ${esc(d.terms.source)})</span></div><div class="k">settled</div><div>${fmtAmt(d.settled,d.terms.unit)} · remaining ${d.remaining!=null?fmtAmt(d.remaining,d.terms.unit):'—'}</div></div></div>`; }
+  if((r.record_type==='event'||r.record_type==='agreement')&&vis) derived=`<div class="card"><div class="kv"><div class="k">standing at T</div><div>${pill(standingAt(M,r,T))}</div></div></div>`;
+  if(r.record_type==='assertion'&&vis) derived=`<div class="card"><div class="kv"><div class="k">status at T</div><div>${pill(assertionStatusAt(M,r,T))} <span class="muted small">stored: ${esc(r.status)}</span></div>${r.supersedes?`<div class="k">supersedes</div><div>${idLink(r.supersedes)}</div>`:''}${(M.supersededBy[id]||[]).length?`<div class="k">superseded by</div><div>${M.supersededBy[id].map(a=>idLink(a.id)).join(', ')}</div>`:''}</div></div>`;
+  $('#drawerTitle').textContent=id; $('#drawerBody').innerHTML=`<div class="pill-row"><span class="badge b-outline">${esc(r.record_type)}</span>${vis?'':'<span class="badge b-grey">not yet known at T</span>'}</div>${derived}<div><h3 style="margin-top:0">Record (as stored)</h3><pre>${linkify(JSON.stringify(r,null,2))}</pre></div>${asserts?`<div><h3>Assertions about it</h3><ul class="small" style="padding-left:16px">${asserts}</ul></div>`:''}${ev?`<div><h3>Evidence describing it</h3><ul class="small" style="padding-left:16px">${ev}</ul></div>`:''}${refs?`<div><h3>Referenced by</h3><ul class="small" style="padding-left:16px">${refs}</ul></div>`:''}`;
+  const d=$('#drawer'); d.classList.add('open'); d.setAttribute('aria-hidden','false'); }
+function linkify(json){ return esc(json).replace(/&quot;([a-z]{3}_[A-Za-z0-9_\-]+)&quot;/g,(m,id)=>S.M.byId[id]?`&quot;<a href="#" class="id" data-id="${id}">${id}</a>&quot;`:m); }
+function closeDrawer(){ const d=$('#drawer'); d.classList.remove('open'); d.setAttribute('aria-hidden','true'); }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+
+// ----- wiring -----
+document.addEventListener('click',async e=>{
+  const a=e.target.closest('a.id'); if(a){ e.preventDefault(); if(a.dataset.id){ openRecord(a.dataset.id); } else if(a.dataset.acct){ const p=$('#whyPanel'); p.innerHTML=whyPanel(null,a.dataset.acct); p.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+  const w=e.target.closest('[data-why]'); if(w){ const p=$('#whyPanel'); p.innerHTML=whyPanel(w.dataset.why,null); p.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const tb=e.target.closest('[data-tab]'); if(tb){ S.tab=tb.dataset.tab; renderTabs(); renderMain(); if(S.tab==='books') afterBooks(); window.scrollTo({top:0}); return; }
+  const fw=e.target.closest('[data-fw]'); if(fw){ S.framework=fw.dataset.fw; renderMain(); if(S.tab==='books') afterBooks(); return; }
+  const mo=e.target.closest('[data-moment]'); if(mo&&!e.target.closest('a')){ setT(Number(mo.dataset.moment)); return; }
+  if(e.target.id==='drawerClose') closeDrawer();
+  if(e.target.id==='loadPasted'){ try{ const doc=parseAny($('#pasteDoc').value); DOCS.pasted={label:'Pasted document',doc}; refreshDocSel(); $('#docSel').value='pasted'; loadDoc('pasted',doc); $('#pasteMsg').textContent='Loaded.'; }catch(err){ $('#pasteMsg').textContent='Could not parse: '+err.message; } }
+  if(e.target.id==='copyJsonl'||e.target.id==='copyJson'){ const text=e.target.id==='copyJsonl'?jsonl(S.M):JSON.stringify(S.doc,null,2); try{ await navigator.clipboard.writeText(text); toast('Copied'); }catch(err){ const b=$('#jsonlBox'); b.value=text; b.select(); document.execCommand('copy'); toast('Copied'); } }
+  if(e.target.id==='rtBtn'){ try{ const doc=parseAny($('#jsonlBox').value); const M2=buildModel(doc); const h1=await sha256(projectionCanonical(runProjection(S.M,S.T,S.D,S.framework,S.entity))); const h2=await sha256(projectionCanonical(runProjection(M2,S.T,S.D,S.framework,S.entity))); $('#rtResult').innerHTML=h1===h2?`<span class="badge b-ok">identical — ${M2.records.length} records re-imported, same projection hash</span>`:`<span class="badge b-bad">hashes differ</span>`; }catch(err){ $('#rtResult').innerHTML=`<span class="badge b-bad">${esc(err.message)}</span>`; } }
+  if(e.target.id==='tPrev') setT(S.tIdx-1); if(e.target.id==='tNext') setT(S.tIdx+1); if(e.target.id==='tNow') setT(S.M.moments.length-1);
+  if(e.target.id==='dPeriodEnd'){ S.D=S.doc.demo?.period?.end||S.M.maxDate; renderAll(); if(S.tab==='books') afterBooks(); } if(e.target.id==='dLatest'){ S.D=S.M.maxDate; renderAll(); if(S.tab==='books') afterBooks(); }
+  if(e.target.id==='tPlay'){ if(S.playing){ clearInterval(S.playing); S.playing=null; e.target.textContent='▶ Play'; } else { if(S.tIdx>=S.M.moments.length-1) setT(0); S.tab='story'; renderTabs(); e.target.textContent='❚❚ Pause'; S.playing=setInterval(()=>{ if(S.tIdx>=S.M.moments.length-1){ clearInterval(S.playing); S.playing=null; $('#tPlay').textContent='▶ Play'; return; } setT(S.tIdx+1); const cur=document.querySelector('.moment.current'); if(cur) cur.scrollIntoView({behavior:'smooth',block:'center'}); },1400); } }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); const mo=e.target.closest&&e.target.closest('[data-moment]'); if(mo&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); setT(Number(mo.dataset.moment)); } });
+document.addEventListener('change',e=>{ if(e.target.id==='docSel'){ const k=e.target.value; loadDoc(k,DOCS[k].doc); } if(e.target.id==='entitySel'){ S.entity=e.target.value; renderMain(); if(S.tab==='books') afterBooks(); } if(e.target.id==='dInput'){ S.D=e.target.value; renderMain(); if(S.tab==='books') afterBooks(); } if(e.target.id==='showFuture'){ S.showFuture=e.target.checked; renderMain(); } });
+document.addEventListener('input',e=>{ if(e.target.id==='tRange'){ setT(Number(e.target.value)); if(S.tab==='books') afterBooks(); } });
+function refreshDocSel(){ $('#docSel').innerHTML=Object.entries(DOCS).map(([k,d])=>`<option value="${esc(k)}">${esc(d.label)}</option>`).join(''); }
+refreshDocSel(); const first=Object.keys(DOCS)[0]; $('#docSel').value=first; loadDoc(first,DOCS[first].doc);
+})();
+</script>

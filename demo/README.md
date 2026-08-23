@@ -25,7 +25,8 @@ are computed, never stored — running over real openREA documents:
   statement and a wallet snapshot, all three assertion kinds (including a collectibility **judgment** that gates
   revenue), a **system** agent, and a vendor invoice an autonomous agent mis-read as 1,810.00 that a person
   corrected to 1,180.00 by **supersession** — so belief-at-T visibly re-projects the books. All parties are
-  fictional. It passes the repository validator:
+  fictional. It passes the repository validator and is part of the suite (`validate.py --suite` expects it to
+  validate, as a regression guard — it is not a canonical example):
 
       python tests/conformance/validate.py demo/harborlight-august-2026.openrea.json
 

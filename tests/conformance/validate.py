@@ -12,8 +12,8 @@ Checks what JSON Schema alone cannot (SPEC §5, §7) on top of schema validation
 
 Usage:
   validate.py FILE...            validate documents, exit non-zero on failure
-  validate.py --suite            run the repo suite: examples/ and valid/ must
-                                 pass, invalid/ must fail (each for a reason)
+  validate.py --suite            run the repo suite: examples/, demo/ and valid/
+                                 must pass, invalid/ must fail (each for a reason)
 """
 import json
 import re
@@ -148,7 +148,9 @@ def validate_file(path):
 
 def run_suite():
     failures = 0
-    must_pass = sorted((ROOT / "examples").glob("*.json")) + sorted((HERE / "valid").glob("*.json"))
+    must_pass = (sorted((ROOT / "examples").glob("*.json"))
+                 + sorted((ROOT / "demo").glob("*.openrea.json"))   # demo scenario: a regression guard, not a canonical example
+                 + sorted((HERE / "valid").glob("*.json")))
     must_fail = sorted((HERE / "invalid").glob("*.json"))
     for p in must_pass:
         errs = validate_file(p)

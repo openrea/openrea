@@ -1,7 +1,9 @@
 # openREA in Practice — demo (non-normative)
 
-**Open [`openrea-demo.html`](openrea-demo.html) in a browser.** One self-contained file, no install, no
-network calls (it loads one Google Fonts stylesheet; everything else is inline, and nothing is sent anywhere).
+**Hosted: <https://openrea.github.io/openrea/openrea-demo.html>** — or open [`openrea-demo.html`](openrea-demo.html) from a
+checkout. One self-contained file, no install, no network calls (it loads one Google Fonts stylesheet; everything else
+is inline, and nothing is sent anywhere). GitHub Pages republishes it whenever `demo/` changes on `main`
+(`.github/workflows/pages.yml`).
 
 It is a small, complete implementation of the v0.1 draft's *derived* behaviours — the things the spec says
 are computed, never stored — running over real openREA documents:

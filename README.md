@@ -66,7 +66,7 @@ A vendor obligation settled with a stablecoin transfer, with on-chain evidence (
 
 The same record supports a GAAP projection, a tax projection, an audit traversal, and an operations agent's "what obligations remain open?" query — without any of them owning it.
 
-To see that in motion, open [demo/openrea-demo.html](demo/openrea-demo.html) in a browser: a single-file, non-normative demo that replays real openREA documents moment by moment — derived obligations, belief-at-T, GAAP and management books from the same facts, and the "why is this number here?" traversal down to the evidence hash.
+To see that in motion, open [openrea.github.io/openrea](https://openrea.github.io/openrea/openrea-demo.html) (or [demo/openrea-demo.html](demo/openrea-demo.html) from a checkout): a single-file, non-normative demo that replays real openREA documents moment by moment — derived obligations, belief-at-T, GAAP and management books from the same facts, and the "why is this number here?" traversal down to the evidence hash.
 
 ## Install
 
@@ -106,7 +106,7 @@ openrea/
 ├── schema/              ← openrea.schema.json (draft 2020-12)
 ├── examples/            ← canonical examples incl. stablecoin settlement
 ├── tests/conformance/   ← validator + pass/fail fixtures (run: validate.py --suite)
-└── demo/                ← openREA in Practice: open demo/openrea-demo.html (non-normative)
+└── demo/                ← openREA in Practice (non-normative): https://openrea.github.io/openrea/
 ```
 
 ## Contributing

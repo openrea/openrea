@@ -35,23 +35,28 @@ are computed, never stored — running over real openREA documents:
 
 ## Interpretations worth arguing about
 
-The draft leaves these open; the demo had to pick something. Each is a candidate issue against SPEC.md.
+The draft leaves these open; the demo had to pick something. Each is filed as an issue against SPEC.md — argue there.
 
 - **Status as of T.** The stored `status` is the store's latest word; history is reconstructed from
   `approvals[].at` and superseding assertions recorded by T. An assertion recorded as `accepted` whose approval
-  is timestamped later was, at the earlier T, *proposed*. (Open questions 4, 7, 9.)
+  is timestamped later was, at the earlier T, *proposed*. (Open questions 4, 7, 9.) — issue #3
 - **Canonical amounts.** A commitment's stored `terms` are a description; the canonical amount comes from the
   latest accepted whole-record claim (`"amount": "1180.00 USD"`) or an attribute assertion on
   `terms.quantity.amount`. The record can say 1,810.00 while the books say 1,180.00 — and said 1,810.00 before
-  the correction.
+  the correction. — issue #4
 - **Measurement convention.** Settlement in another unit is bridged by an accepted estimate on
-  `{event, settlement_value_<unit>}`, as the canonical example does.
+  `{event, settlement_value_<unit>}`, as the canonical example does. — issue #5
 - **Policy logic lives outside the record.** `logic_ref` names the executable rule; the page's registry
-  implements seven. A policy whose logic is unknown produces no outputs and says so.
+  implements seven. A policy whose logic is unknown produces no outputs and says so. — issue #6
+- **Reporting entity.** The spec speaks of "the reporting entity's perspective" but no record declares it; the page
+  defaults to the document's non-normative `demo.reporting_entity` hint or its first organization agent, and the
+  scenario's policies write `"obligor": "reporting_entity"` in `applies_when` for the engine to resolve. — issue #7
+- **`settles` vs `fulfills`.** The engine treats both as routes from a canonical event to the commitment it discharges;
+  the scenario uses `settles` for payments and `fulfills` for the performance event by convention only. — issue #8
 - **Simplified accounting.** Expense and revenue accounts come from commitment metadata; receipts ahead of
   recognition leave a credit balance in receivables; revenue is recognized at period end when the reciprocal
   performance commitment is fulfilled and collectibility is judged. Real policies would be richer — the point
-  is where such choices live: in versioned policies, not in the facts.
+  is where such choices live: in versioned policies, not in the facts. (A demo caveat, not a spec gap — no issue.)
 
 This is a demo, not a conformant implementation: the Level 2 fixtures do not exist yet (SPEC §12), and the
 accounting policies are deliberately simple.
